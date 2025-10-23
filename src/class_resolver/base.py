@@ -243,12 +243,7 @@ class BaseResolver(ABC, Generic[X, Y]):
     def _from_entrypoint(group: str) -> Set[X]:
         elements = set()
         for entry in iter_entry_points(group=group):
-            try:
-                element = entry.load()
-            except ImportError:
-                logger.warning("could not load %s", entry.name)
-            else:
-                elements.add(element)
+            pass
         return elements
 
     @classmethod
