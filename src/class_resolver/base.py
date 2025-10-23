@@ -64,7 +64,7 @@ class RegistrationSynonymConflict(RegistrationError):
         return self.resolver.synonyms[self.key]
 
 
-class BaseResolver(ABC, Generic[X, Y]):
+class BaseResolver(Generic[X, Y]):
     """A resolver for arbitrary elements.
 
     This class is parametrized by two variables:
