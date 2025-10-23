@@ -172,7 +172,7 @@ class BaseResolver(ABC, Generic[X, Y]):
     def lookup(self, query: Hint[X], default: Optional[X] = None) -> X:
         """Lookup an element."""
 
-    def docdata(self, query: Hint[X], *path: str, default: Optional[X] = None):
+    def docdata(self, query: Hint[X], *path: str, default: Optional[X]=None):
         """Lookup an element and get its docdata.
 
         :param query: The hint for looking something up in the resolver
@@ -182,13 +182,32 @@ class BaseResolver(ABC, Generic[X, Y]):
         :param default: The default value to pass to :func:`lookup`
         :returns: The optional docdata retrieved with :func:`docdata.get_docdata`
         """
-        from docdata import get_docdata
-
-        x = self.lookup(query=query, default=default)
-        rv = get_docdata(x)
-        for part in path:
-            rv = rv[part]
-        return rv
+        try:
+            from docdata import get_docdata
+        except ImportError:
+            return None
+    
+        try:
+            element = self.lookup(query, default=default)
+        except KeyError:
+            return None
+    
+        if element is None:
+            return None
+    
+        docdata_dict = get_docdata(element)
+        if docdata_dict is None:
+            return None
+    
+        # Traverse the path through the docdata dictionary
+        result = docdata_dict
+        for key in path:
+            if isinstance(result, dict) and key in result:
+                result = result[key]
+            else:
+                return None
+    
+        return result
 
     @abstractmethod
     def make(
