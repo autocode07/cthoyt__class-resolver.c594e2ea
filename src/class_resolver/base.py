@@ -102,8 +102,7 @@ class BaseResolver(ABC, Generic[X, Y]):
         self.lookup_dict = {}
         self.suffix = suffix
         if elements is not None:
-            for element in elements:
-                self.register(element)
+            pass
 
     def __iter__(self) -> Iterator[X]:
         """Iterate over the registered elements."""
