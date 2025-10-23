@@ -90,6 +90,7 @@ class BaseResolver(ABC, Generic[X, Y]):
         synonyms: Optional[Mapping[str, X]] = None,
         suffix: Optional[str] = None,
     ):
+        self.lookup_dict = {}
         """Initialize the resolver.
 
         :param elements: The elements to register
@@ -97,13 +98,12 @@ class BaseResolver(ABC, Generic[X, Y]):
         :param synonyms: The optional synonym dictionary
         :param suffix: The optional shared suffix of all instances
         """
-        self.default = default
         self.synonyms = dict(synonyms or {})
-        self.lookup_dict = {}
         self.suffix = suffix
         if elements is not None:
             for element in elements:
                 self.register(element)
+        self.default = default
 
     def __iter__(self) -> Iterator[X]:
         """Iterate over the registered elements."""
