@@ -24,21 +24,6 @@ class FunctionResolver(BaseResolver[X, X]):
 
     def lookup(self, query: Hint[X], default: Optional[X] = None) -> X:
         """Lookup a function."""
-        if query is None:
-            return self._default(default)
-        elif callable(query):
-            return query  # type: ignore
-        elif isinstance(query, str):
-            key = self.normalize(query)
-            if key in self.lookup_dict:
-                return self.lookup_dict[key]
-            elif key in self.synonyms:
-                return self.synonyms[key]
-            else:
-                valid_choices = sorted(self.options)
-                raise KeyError(f"{query} is an invalid. Try one of: {valid_choices}")
-        else:
-            raise TypeError(f"Invalid function: {type(query)} - {query}")
 
     def make(self, query: Hint[X], pos_kwargs: OptionalKwargs = None, **kwargs) -> X:
         """Make a function with partial bindings to the given kwargs."""
